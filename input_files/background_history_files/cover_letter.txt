@@ -1,0 +1,70 @@
+\documentclass[10pt]{article} % Changed from letter to article for easier control
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo} % Matches your resume font
+\usepackage[empty]{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% --- MARGINS ---
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+% --- PERSONAL INFO ---
+\newcommand{\myname}{Beatriz Passanezi}
+\newcommand{\myemail}{beatriz.passanezi@gmail.com}
+\newcommand{\mylinkedin}{linkedin.com/in/beatriz-passanezi}
+\newcommand{\myphone}{+33 7 46 36 87 40}
+\newcommand{\mylocation}{Paris, France}
+\newcommand{\recipient}{Hiring Manager}
+\newcommand{\company}{XXX}
+
+\begin{document}
+
+% --- SIMPLIFIED HEADER (No fancy banner package needed) ---
+\begin{center}
+    {\huge \scshape \myname} \\ \vspace{4pt}
+    \small 
+    \myphone \quad $|$ \quad 
+    \href{mailto:\myemail}{\myemail} \quad $|$ \quad 
+    \href{https://linkedin.com/in/beatriz-passanezi}{\mylinkedin} \quad $|$ \quad 
+    \mylocation
+\end{center}
+
+\vspace{0.3in}
+
+% --- DATE & RECIPIENT ---
+\noindent \today \\
+
+\vspace{0.2in}
+
+\noindent \textbf{To: \recipient} \\
+\company \\
+Paris, France % Or recipient address
+
+\vspace{0.3in}
+
+% --- LETTER CONTENT ---
+\noindent Dear \recipient, \\
+
+% Standard paragraph spacing
+\setlength{\parskip}{1em} 
+
+I am writing to express my enthusiastic interest in the position at \company. Having followed your company's progress in the industry, I am impressed by your commitment to innovation.
+
+[BODY PARAGRAPH 1: Your background and how it matches the job requirements.]
+
+[BODY PARAGRAPH 2: Specific achievements and why you are a cultural fit.]
+
+I look forward to the possibility of discussing how my skills and experiences can benefit \company. Thank you for your time and consideration.
+
+\vspace{0.2in}
+
+% --- CLOSER ---
+\noindent Kind Regards, \\
+
+\vspace{0.1in}
+\noindent \textbf{\myname} \\
+Applicant
+
+\end{document}

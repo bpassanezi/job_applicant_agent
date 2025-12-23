@@ -1,0 +1,16 @@
+# config.yaml
+paths:
+  resume_input: "input_files/background_history_files/resume.txt"
+  about_me_input: "input_files/background_history_files/about_me.txt"
+  cover_letter_input: "input_files/background_history_files/cover_letter.txt"
+  output_report_dir: "output_files/reports"
+  output_report_keywords_name: "report_keywords.md"
+  output_report_match_name: "report_match.md"
+  output_resume_dir: "output_files/resume"
+  output_file_name: "new_resume.tex"
+  output_clean_file_name: "new_resume_clean.tex"
+  cover_letter_file_name: "new_cover_letter.tex"
+  cover_letter_clean_file_name: "cover_letter_clean.tex"
+
+settings:
+  job_url: "https://careers.datadoghq.com/detail/6781197/?gh_jid=6781197&gh_src=8363eca61"

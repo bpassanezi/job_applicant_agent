@@ -1,0 +1,195 @@
+%-------------------------
+% Resume in Latex
+% Author : Sourabh Bajaj
+% License : MIT
+%------------------------
+
+% CHANGED: article to extarticle to support 8pt
+\documentclass[letterpaper,9pt]{extarticle}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[pdftex]{hyperref}
+\usepackage{fancyhdr}
+
+% --- FONT: Palatino ---
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo} 
+
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- WIDER MARGINS ---
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-10pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+
+\newcommand{\resumeItem}[2]{
+  \item{ 
+    \textbf{#1}{: #2}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{#3} & \textit{#4}
+    \end{tabular*}\vspace{-5pt} % Spacing between header and bullets
+}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+% Spacing between the Section Title and the first entry
+\newcommand{\resumeSubHeadingListStart}{\vspace{2pt}}
+\newcommand{\resumeSubHeadingListEnd}{\vspace{2pt}}
+
+% Spacing for the bulleted list
+\newcommand{\resumeItemListStart}{
+    \begin{itemize}[leftmargin=0.15in, itemsep=0.001in, parsep=0.01in, topsep=0.05in]
+}
+% ADDED SPACE HERE: This \vspace{8pt} creates the gap between different subheadings
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}} 
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  % Name stays bold but is now at document size (8pt)
+  \Large{\href{https://www.linkedin.com/in/beatriz-passanezi/}{Beatriz Passanezi}} & 
+  % Contact info reduced to 7pt
+  \Email : \href{mailto:beatriz.passanezi@student-cs.fr}{beatriz.passanezi@student-cs.fr} \\
+  
+  % Link and mobile reduced to 7pt
+  \href{https://www.linkedin.com/in/beatriz-passanezi/}{linkedin.com/in/beatriz-passanezi/} & 
+  Mobile : +33 (0)7 46 36 87 40 \\
+\end{tabular*}
+
+% ------- PROFESSIONAL SUMMARY --------
+\section{Professional summary}
+Data Scientist with over 5+ years of experience in predictive modeling, optimization, and end-to-end analytics solutions across diverse industries.
+Skilled in translating complex data into actionable insights. Currently looking for an applied data scientist role starting in July 2026.
+
+%-----------EXPERIENCE-----------------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {McKinsey \& Company}{São Paulo, Brazil}
+      {Senior Data Scientist}{Nov 2024 - Jul 2025}
+      \resumeItemListStart
+      \resumeItem{S\&OP Optimization}
+            {Established and integrated a supply chain optimization model for a multinational commodity company with over 100 assets. The model was used in S\&OP and S\&OE planning, increasing the company's competitiveness and agility.}
+        \resumeItem{xx}
+          {Collaborated extensively with software engineers, data engineers, designers, and business analysts to integrate the model in a web application to be easily used by the stakeholders.}
+        \resumeItem{xx}
+          {Developed a scrap purchase optimization model and a scrap price prediction model for one of Brazil's top steel producers, improving the accuracy and speed of the purchase planning process.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {McKinsey \& Company}{São Paulo, Brazil}
+      {Data Scientist}{Nov 2022 - Oct 2024}
+      \resumeItemListStart
+        \resumeItem{Commodity Price Prediction}
+          {Led a team of 4+ people with data engineers, software engineers, and data scientists in developing a commodity price prediction tool to be used as a SaaS for McKinsey clients.}
+        \resumeItem{Rental car project}
+          {Developed a fleet optimization model and pricing model for a rental car company applied in over 200 stores in Brazil, helping the company increase total revenue.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {McKinsey \& Company}{São Paulo, Brazil}
+      {Junior Data Scientist}{Sep 2021 - Oct 2022}
+      \resumeItemListStart
+        \resumeItem{Retail demand forecasting}
+          {Built a demand forecast model to assist purchase decisions for one of the biggest Brazilian shoe companies.}
+        \resumeItem{Security check}
+          {Developed a computer vision tool to evaluate compliance with the security standards of vessel manufacturing projects.}
+      \resumeItemListEnd
+
+
+    \resumeSubheading
+      {Nubank}{São Paulo, Brazil}
+      {Data Scientist}{Aug 2019 - Aug 2021}
+      \resumeItemListStart
+        \resumeItem{Chat routing improvement}
+          {Improved the company's chat classification model by over 10 features with real-time information, enhancing overall customer service and satisfaction.}
+        \resumeItem{Phone routing model}
+          {Engineered a new phone call classification model leveraging forecasting techniques, routing customers to the appropriate support area and optimizing the customer experience.}
+
+        \resumeItem{MLOps}
+          {Integrated deep learning models into the company’s deployment infrastructure.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------------
+\section{Skills}
+\textbf{Languages: } Portuguese (native) | French (advanced, B2) | English (fluent, TOEFL 111)
+
+\textbf{Programming: } Python (NumPy, pandas, scikit-learn, TensorFlow), C/C++ , Scala, Clojure, Spark (PySpark \& Scala), SQL
+
+\textbf{Machine Learning: } Forecasting, Optimization, Predictive Modeling, Clustering, Data Visualization, Statistical Analysis, Experimental Design (A/B Testing)
+
+\textbf{MLOps: } CI/CD pipelines, Model Monitoring, Cloud Computing (Databricks, Azure, Docker), Version Control (Git)
+
+  %-----------EDUCATION-----------------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {ESSEC Business School \& CentraleSupelec}{Paris, France}
+      {Masters in Data Science and Business Analytics}{2025 - 2026}
+      \resumeItemListStart
+        \resumeItem{Main courses}{Forecasting and Predictive Analytics, Advanced Machine Learning, Marketing Analytics, Foundations of Generative AI}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {University of São Paulo (USP)}{São Paulo, Brazil}
+      {Bachelor in Electrical Engineering with specialization in Electronic Systems}{2017 - 2021}
+      \resumeItemListStart
+        \resumeItem{Bachelor thesis}{“Smart sorting of musical playlists”
+. Received honourable mention from the Computer Engineering Department.}
+        \resumeItem{Main courses}{Natural Language Processing, Software Engineering and Database, Audio and Image Processing, Stochastic Processes}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Activities and interests}
+
+\textbf{ELAS PELAS EXATAS: } Co-founded an extension group called "Elas pelas Exatas" to foster women in STEM, organizing different events to
+introduce computing and robotics for over 50 lower income female high school students.
+
+
+\textbf{Sports: } I am very passionate about sports. I practiced Crossfit for several years and competed in multiple events, placing in the top
+10\% athletes in South America in 2023. Currently I run 3 times a week and I am training for a half marathon
+
+\textbf{Personal projects: } In my free time, I also enjoy doing personal projects to deepen my technical knowledge, such as GenAI models.
+
+%-------------------------------------------
+\end{document}

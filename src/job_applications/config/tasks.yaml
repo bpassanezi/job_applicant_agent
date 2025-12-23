@@ -1,0 +1,107 @@
+extract_website_content_task:
+  description: >
+    Read the job description provided at this URL: {job_url}. 
+    CRITICAL INSTRUCTION: Do NOT use the 'css_element' or 'css_selector' parameter. 
+    Scrape the ENTIRE page content.     
+    IMPORTANT: The website might contain cookie warnings, navigation menus, headers and footers. IGNORE those.
+    Find the texts in which the role responsibilities, qualifications and overall description is defined
+    Returned the raw text of the responsibilities, qualifications, tasks and job description
+    Output ONLY the raw context for another agent to use.
+  expected_output: Raw text containing job requirements
+  agent: job_analyst
+
+job_analysis_task:
+  description: >
+    Read the job description provided at this URL: {job_url}. 
+    IMPORTANT: The website might contain cookie warnings, navigation menus, headers and footers. IGNORE those.
+    Find the texts in which the role responsibilities, qualifications and overall description is defined
+    Format a report in markdown with the main keywords, hard skills, soft skills and etc as the output below defines.
+  expected_output: >
+    A report with the format 
+    - Job title: <Job title>
+    - Keywords: list of top 10 keywords
+    - Main hard skills: list of top 10 skills
+    - Main soft skills: list of top 10 skills
+    - Other requirements: (such as min experience, etc)```'
+  agent: job_analyst
+
+resume_match_task:
+  description: >
+    1. Based on the resume content and the about me content
+    3. Compare the contents of the resume and my personal information against the skills extracted from the job description.
+    4. Provide a 'Fit Score' (0-100%) and list exactly which keywords are missing.
+    5. Generate a new suggested resume based on the my skills and the keywords
+      4.1 Rewrite the professional summary or bullet points to include the missing keywords naturally.\n
+    IMPORTANT! DO NOT MAKE UP INFORMATION THAT IS NOT ON THE ORIGINAL RESUME or in the ABOUT ME, just rewrite/reframe if you need
+    DO NOT add numbers that were not originally there.
+
+    CANDIDATE RESUME:
+      {resume_content}
+    
+    CANDIDATE ABOUT ME:
+      {about_me_content}
+  expected_output: >
+    A gap analysis report listing missing skills and a fit score.
+    A suggestion of the new descriptions for each job and role based on my resume in a structured list```'
+  agent: career_coach_specialist
+
+create_cover_letter_task:
+  description: >
+    1. Based on the resume content, the about me content and the content from the match of keywords
+    I want you to write a cover letter to apply for the job
+
+    The output should NOT be separated in sections, it should be a text with paragraphs and maybe bullet points, but IGNORE
+    do not want any headers or sections.
+    
+    IMPORTANT! DO NOT MAKE UP INFORMATION THAT IS NOT ON THE ORIGINAL RESUME or in the ABOUT ME, just rewrite/reframe if you need
+    DO NOT add numbers that were not originally there.
+
+    CANDIDATE RESUME:
+      {resume_content}
+    
+    CANDIDATE ABOUT ME:
+      {about_me_content}
+
+    The expected output is just the raw cover letter content. No other content or phrases for humans.
+  expected_output: >
+    A raw file of the cover letter content to send to the recruiting team.
+  agent: career_coach_specialist
+
+resume_edit_task:
+  description: >
+    From the resume content provided below.
+    2. Using the original resume content and the identified missing elements with
+    the skills and the suggested resume change
+    3. Output a NEW latex file, editing the original content
+    ENSURE the output is valid LaTeX code. Do not remove header/footer configurations
+    All special charachters (&, %) need to between
+    with a \ before (example: instead of 12%, I write 12\%)
+    DO NOT edit the structure of the file, just the text content.
+    CRITICAL: Your final answer must contain ONLY the raw LaTeX code.
+    Do NOT include introduction text, explanations, or markdown code blocks (```).
+    RESUME CONTENT: {resume_content}
+  expected_output: >
+    A raw string of LaTeX code starting with \documentclass. 
+    NO markdown backticks, NO conversational filler.
+  agent: latex_specialist
+
+
+cover_letter_edit_task:
+  description: >
+    From the cover letter content provided below.
+    2. Using the original cover letter content and the identified missing elements with
+    the skills and the suggested resume change
+    3. Output a NEW latex file, editing the original content
+    ENSURE the output is valid LaTeX code. Do not remove header/footer configurations
+    Make sure the output works in LaTeX. All special charachters (&, %) need to between
+    with a \ before (example: instead of 12%, I write 12\%)
+    Output JUST the raw .tex content. Not anything else.
+    CRITICAL: Your final answer must contain ONLY the raw LaTeX code.
+    Do NOT include introduction text, explanations, or markdown code blocks (```).
+    COVER LETTER CONTENT: {cover_letter_content}
+  expected_output: >
+    A raw string of LaTeX code starting with \documentclass. 
+    NO markdown backticks, NO conversational filler.
+    NO extra words, just the markdown content.
+    Should end with '\end\{document\}'
+  agent: latex_specialist
